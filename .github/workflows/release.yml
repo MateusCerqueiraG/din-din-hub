@@ -1,0 +1,57 @@
+name: Release
+
+# Dispara quando você cria uma tag de versão, ex.:
+#   git tag v0.1.0 && git push origin v0.1.0
+# O GitHub builda os instaladores e publica tudo numa Release pra galera baixar.
+
+on:
+  push:
+    tags: ["v*"]
+  workflow_dispatch:
+
+jobs:
+  build:
+    permissions:
+      contents: write
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - platform: windows-latest
+          - platform: ubuntu-22.04
+    runs-on: ${{ matrix.platform }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+
+      - name: Toolchain do Rust
+        uses: dtolnay/rust-toolchain@stable
+
+      - name: Dependências do Linux (Tauri)
+        if: matrix.platform == 'ubuntu-22.04'
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y \
+            libwebkit2gtk-4.1-dev \
+            libappindicator3-dev \
+            librsvg2-dev \
+            patchelf \
+            libayatana-appindicator3-dev
+
+      - name: Instalar dependências
+        run: npm ci
+
+      - name: Build + Release
+        uses: tauri-apps/tauri-action@v0
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        with:
+          tagName: ${{ github.ref_name }}
+          releaseName: "DIN DIN hub ${{ github.ref_name }}"
+          releaseBody: "💸 Baixe o instalador do seu sistema na lista de arquivos abaixo.\n\n- 🪟 Windows: `.msi` ou `.exe`\n- 🐧 Linux: `.AppImage` ou `.deb`"
+          releaseDraft: false
+          prerelease: false

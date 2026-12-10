@@ -61,7 +61,19 @@ marcadas [`good first issue`](https://github.com/MateusCerqueiraG/din-din-hub/la
 > precisa saber Rust** pra mexer no que importa; o Rust é só a casca que transforma a página
 > num app de PC.
 
-## 🚀 Rodando
+## ⬇️ Baixar o app (sem instalar nada)
+
+Só quer **usar**? Vá em [**Releases**](https://github.com/MateusCerqueiraG/din-din-hub/releases)
+e baixe o instalador do seu sistema:
+
+- 🪟 **Windows** — `.msi` ou `.exe`
+- 🐧 **Linux** — `.AppImage` (é só dar permissão e abrir) ou `.deb`
+- 🍎 **macOS** — em breve
+
+Não precisa de Node nem Rust: é só baixar e abrir. As seções abaixo são pra quem quer
+**mexer no código**.
+
+## 🚀 Rodando (desenvolvimento)
 
 Precisa de [Node 18+](https://nodejs.org).
 
