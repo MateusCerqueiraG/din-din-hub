@@ -1,7 +1,7 @@
 {
   "name": "din-din-hub",
   "private": true,
-  "version": "0.1.0",
+  "version": "0.1.1",
   "type": "module",
   "description": "Central de inteligência financeira open source — simule investimentos brasileiros. Local-first, cyberpunk, feito pra brincar junto.",
   "license": "MIT",

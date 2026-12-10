@@ -37,10 +37,14 @@ jobs:
           sudo apt-get update
           sudo apt-get install -y \
             libwebkit2gtk-4.1-dev \
-            libappindicator3-dev \
+            libayatana-appindicator3-dev \
             librsvg2-dev \
-            patchelf \
-            libayatana-appindicator3-dev
+            build-essential \
+            file \
+            wget \
+            libxdo-dev \
+            libssl-dev \
+            patchelf
 
       - name: Instalar dependências
         run: npm ci
