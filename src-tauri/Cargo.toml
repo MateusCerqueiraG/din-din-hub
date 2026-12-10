@@ -1,0 +1,18 @@
+[package]
+name = "din-din-hub"
+version = "0.1.0"
+description = "DIN DIN hub — central de inteligência financeira open source"
+authors = ["Mateus Cerqueira and contributors"]
+edition = "2021"
+
+[lib]
+name = "din_din_hub_lib"
+crate-type = ["staticlib", "cdylib", "rlib"]
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+
+[dependencies]
+tauri = { version = "2", features = [] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"

@@ -1,0 +1,24 @@
+# deps
+node_modules
+.pnp
+.pnp.js
+
+# build
+dist
+dist-ssr
+*.local
+
+# tauri
+src-tauri/target
+src-tauri/gen
+
+# editor / os
+.vscode/*
+!.vscode/extensions.json
+.idea
+.DS_Store
+*.log
+
+# testes / cobertura
+coverage
+.playwright-mcp
